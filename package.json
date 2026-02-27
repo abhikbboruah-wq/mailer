@@ -1,0 +1,19 @@
+{
+  "name": "amazing-facts-mailer",
+  "version": "1.0.0",
+  "description": "Send beautifully designed amazing facts via email",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "googleapis": "^171.4.0",
+    "inspirational-quotes": "^2.0.1",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.9.16"
+  }
+}

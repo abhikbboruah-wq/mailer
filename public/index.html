@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zidbits for Aasrita ✨</title>
+    <meta name="description" content="Send beautifully designed amazing facts to your friends via email." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Background orbs -->
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__icon">🧠</div>
+            <h1 class="header__title">Amazing Facts Mailer</h1>
+            <p class="header__subtitle">Blow your friend's mind, one fact at a time</p>
+        </header>
+
+        <!-- Compose Section -->
+        <section class="card compose-card" id="compose-section">
+            <div class="card__header">
+                <span class="card__icon">✉️</span>
+                <h2 class="card__title">Compose a Fact</h2>
+            </div>
+
+            <form id="fact-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="recipient-email" class="form-label">Recipient Email</label>
+                    <input type="email" id="recipient-email" class="form-input" placeholder="friend@example.com" />
+                </div>
+
+                <div class="form-group">
+                    <label for="fact" class="form-label">The Amazing Fact <span class="required">*</span></label>
+                    <textarea id="fact" class="form-input form-textarea"
+                        placeholder="Did you know that honey never spoils? Archaeologists have found 3,000-year-old honey in Egyptian tombs that was still perfectly edible!"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Attach Image <span class="optional">(optional)</span></label>
+                    <div class="upload-area" id="upload-area">
+                        <input type="file" id="image-input" accept="image/jpeg,image/png,image/gif,image/webp" hidden />
+                        <div class="upload-placeholder" id="upload-placeholder">
+                            <span class="upload-icon">🖼️</span>
+                            <span class="upload-text">Click, drag & drop, or <strong>paste</strong> an image</span>
+                            <span class="upload-hint">JPG, PNG, GIF, WebP — max 10 MB</span>
+                        </div>
+                        <div class="upload-preview" id="upload-preview" style="display:none;">
+                            <img id="preview-img" src="" alt="Preview" />
+                            <button type="button" class="remove-image-btn" id="remove-image-btn">✕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-send" id="send-btn">
+                    <span class="btn__text">Send Fact 🚀</span>
+                    <span class="btn__loader" id="btn-loader">
+                        <span class="spinner"></span>
+                        Sending...
+                    </span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Toast -->
+        <div class="toast" id="toast">
+            <span class="toast__icon" id="toast-icon">✅</span>
+            <span class="toast__message" id="toast-message">Fact sent!</span>
+        </div>
+
+        <!-- History Section -->
+        <section class="card history-card" id="history-section">
+            <div class="card__header">
+                <span class="card__icon">📜</span>
+                <h2 class="card__title">Sent Facts</h2>
+                <span class="badge" id="facts-count">0</span>
+            </div>
+
+            <div id="facts-list" class="facts-list">
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-state__icon">🌌</div>
+                    <p class="empty-state__text">No facts sent yet. Be the first!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
